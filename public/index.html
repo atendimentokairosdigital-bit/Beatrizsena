@@ -36,7 +36,7 @@ h2{font-size:clamp(30px,4vw,44px)}
 h3{font-size:22px}
 p{margin:0 0 14px}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(48px,6vw,96px);padding-inline:max(5vw,16px)}
+.band{padding-block:10px;padding-inline:max(5vw,16px)}
 .lead{font-size:17px;color:var(--soft);max-width:62ch}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-1px)}
@@ -58,9 +58,9 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border
 /* hero */
 .hero{background:var(--navy);color:#fff;position:relative}
 .hero::before{content:"";position:absolute;inset:auto -10% -20% 40%;height:90%;z-index:0;background:radial-gradient(closest-side,#b06f7833,transparent);pointer-events:none}
-.hero{padding-block:clamp(40px,5vw,72px)}
+.hero{padding-top:clamp(40px,5vw,64px);padding-bottom:34px}
 .hero .wrap{position:relative}
-.hero .wrap>div{max-width:760px}
+@media(min-width:900px){.hero .wrap>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:center}.hero h1{grid-column:1;grid-row:1/4;margin:0}.hero .lead,.hero .ctas,.hero .tags{grid-column:2}.hero .ctas{margin-top:20px}.hero .tags{margin-top:18px}}
 .hero h1{font-size:clamp(36px,5vw,56px);margin-bottom:20px}
 .hero .lead{color:#c9d1e3}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
@@ -184,9 +184,8 @@ footer p{margin:0}
 .dev-w{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .dev-w b{font:700 21px/.9 Fraunces,Georgia,serif;letter-spacing:-.01em}
 .dev-w small{font:600 7px Manrope,sans-serif;letter-spacing:.55em;margin-right:-.55em}
-.fade{position:relative;isolation:isolate;padding-top:clamp(110px,11vw,170px)}
+.fade{position:relative;isolation:isolate}
 .fade>.wrap,.fade>.dev{position:relative;z-index:2}
-footer.fade{padding-top:clamp(70px,8vw,110px)}
 footer/* fundo contínuo: as cores das seções viram um único degradê na página */
 #pagina{background:var(--bg);overflow-x:clip}
 html{overflow-x:clip}
@@ -437,8 +436,8 @@ const paint=()=>{
     const a=el.getBoundingClientRect().top+scrollY-top;
     const b=a+el.offsetHeight;
     const cs=getComputedStyle(el);
-    const inTop=i?Math.min(parseFloat(cs.paddingTop)*0.9,190):0;
-    const inBot=i<parts.length-1?Math.min(parseFloat(cs.paddingBottom)*0.9,110):0;
+    const inTop=i?70:0;
+    const inBot=i<parts.length-1?24:0;
     seg.push({c,a:a+inTop,b:b-inBot});
   });
   const pct=y=>(y/H*100).toFixed(3)+'%';
